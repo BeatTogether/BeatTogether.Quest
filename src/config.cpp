@@ -1,13 +1,13 @@
+#include "beatsaber-hook/utils.hpp"
 #include "config.hpp"
 #include "logging.hpp"
-#include "beatsaber-hook/shared/config/config-utils.hpp"
+#include "beatsaber-hook/config.hpp"
 
 extern modloader::ModInfo modInfo;
 Config config;
 
 std::string get_configPath() {
-    auto path = Configuration::getConfigFilePath(modInfo);
-    return path.replace(path.length() - 4, 4, "json");
+    return get_config_path(modInfo);
 }
 
 void SaveConfig() {
@@ -34,6 +34,7 @@ void SaveConfig() {
         val.AddMember("StatusUri", serverConfig.masterServerStatusUrl, allocator);
         val.AddMember("MaxPartySize", serverConfig.maxPartySize, allocator);
         val.AddMember("DisableSsl", serverConfig.disableSSL, allocator);
+        if (serverConfig.localTest) val.AddMember("LocalTest", true, allocator);
 
         serverArray.PushBack(val, allocator);
     }
@@ -79,13 +80,16 @@ bool LoadConfig() {
     auto serversItr = cfg.FindMember("Servers");
     if (serversItr != cfg.MemberEnd() && serversItr->value.IsArray() && !serversItr->value.GetArray().Empty()) {
         for (const auto& server : serversItr->value.GetArray()) {
-            config.servers[server["ServerName"].GetString()] = {
+            auto& configEntry = config.servers[server["ServerName"].GetString()];
+            configEntry = {
                 server["ApiUrl"].GetString(),
                 server["StatusUri"].GetString(),
                 server["MaxPartySize"].GetInt(),
                 "",
                 server.HasMember("DisableSsl") ? server["DisableSsl"].GetBool() : true
             };
+            configEntry.localTest = server.HasMember("LocalTest") && server["LocalTest"].IsBool()
+                && server["LocalTest"].GetBool();
         }
     } else {
         foundEverything = false;

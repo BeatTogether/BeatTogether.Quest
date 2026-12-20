@@ -1,0 +1,206 @@
+{
+  "$schema": "https://raw.githubusercontent.com/QuestPackageManager/QPM.Package/refs/heads/main/qpm.shared.schema.json",
+  "config": {
+    "configVersion": "2.0.0",
+    "id": "BeatTogether",
+    "version": "2.2.7",
+    "additionalData": {
+      "description": "",
+      "author": "",
+      "license": "",
+      "url": "https://github.com/BeatTogether/BeatTogether.Quest"
+    },
+    "workspace": {
+      "scripts": {
+        "build": [
+          "cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -S . -B build",
+          "cmake --build build --parallel 6"
+        ],
+        "qmod": [
+          "qpm2 qmod zip"
+        ]
+      },
+      "ndk": "^30.0.16248370",
+      "outBinaries": [
+        "build/libBeatTogether.so"
+      ],
+      "toolchainOut": "toolchain.json",
+      "cmake": true
+    },
+    "qmod": {
+      "output": "BeatTogether.qmod",
+      "template": "mod.template.json",
+      "searchDirs": [
+        "./build",
+        "./extern/libs"
+      ],
+      "includeFiles": [],
+      "id": "BeatTogether"
+    },
+    "dependencies": {
+      "custom-types": {
+        "versionRange": "^1.1.0",
+        "qmod": "required"
+      },
+      "beatsaber-hook": {
+        "versionRange": "^10.0.0",
+        "qmod": "required"
+      },
+      "paper2_scotland2": {
+        "versionRange": "^4.8.1",
+        "qmod": "required"
+      },
+      "flamingo": {
+        "versionRange": "^1.3.3",
+        "qmod": "required"
+      },
+      "bs-cordl": {
+        "versionRange": "^4700.0.0",
+        "qmod": "none"
+      },
+      "multiplayer-core": {
+        "versionRange": "^1.6.9",
+        "qmod": "none"
+      },
+      "bsml": {
+        "versionRange": "^0.7.0",
+        "qmod": "required"
+      },
+      "lapiz": {
+        "versionRange": "^0.4.0",
+        "qmod": "required"
+      }
+    },
+    "devDependencies": {
+      "scotland2": {
+        "versionRange": "^0.1.10",
+        "qmod": "none"
+      },
+      "kaleb": {
+        "versionRange": "^0.1.9",
+        "qmod": "none"
+      }
+    },
+    "dependenciesDirectory": "extern",
+    "sharedDirectory": "shared"
+  },
+  "restoredDependencies": {
+    "scotland2": {
+      "restoredVersion": "0.1.10",
+      "restoredBinaries": [
+        "build/libsl2.so"
+      ],
+      "restoredEnv": {}
+    },
+    "kaleb": {
+      "restoredVersion": "0.1.9",
+      "qpkgChecksum": "a7b645fffbf322a41f0e425f042c7335dc6a651e58002b3ab0788504d5883043",
+      "restoredBinaries": [],
+      "restoredEnv": {}
+    },
+    "custom-types": {
+      "restoredVersion": "1.1.0",
+      "restoredBinaries": [
+        "build/libcustom-types.so"
+      ],
+      "restoredEnv": {}
+    },
+    "flamingo": {
+      "restoredVersion": "1.3.3",
+      "restoredBinaries": [
+        "build/libflamingo.so"
+      ],
+      "restoredEnv": {}
+    },
+    "web-utils": {
+      "restoredVersion": "1.0.0",
+      "restoredBinaries": [
+        "build/libweb-utils.so"
+      ],
+      "restoredEnv": {}
+    },
+    "libil2cpp": {
+      "restoredVersion": "39.0.1",
+      "restoredBinaries": [],
+      "restoredEnv": {}
+    },
+    "beatsaverplusplus": {
+      "restoredVersion": "0.2.4",
+      "restoredBinaries": [
+        "build/libbeatsaverplusplus.so"
+      ],
+      "restoredEnv": {}
+    },
+    "lapiz": {
+      "restoredVersion": "0.4.0",
+      "restoredBinaries": [
+        "build/liblapiz.so"
+      ],
+      "restoredEnv": {}
+    },
+    "paper2_scotland2": {
+      "restoredVersion": "4.8.1",
+      "restoredBinaries": [
+        "build/arm64-v8a/libpaper2_scotland2.so"
+      ],
+      "restoredEnv": {}
+    },
+    "fmt": {
+      "restoredVersion": "12.2.1",
+      "restoredBinaries": [],
+      "restoredEnv": {}
+    },
+    "beatsaber-hook": {
+      "restoredVersion": "10.0.0",
+      "restoredBinaries": [
+        "build/libbeatsaber-hook.so"
+      ],
+      "restoredEnv": {}
+    },
+    "multiplayer-core": {
+      "restoredVersion": "1.6.9",
+      "qpkgChecksum": "78338e17f6acf7004b7a7c7d09be6f3bca5bd0646fb94e27ef63cd4394c1edf4",
+      "restoredBinaries": [
+        "build/libMultiplayerCore.so"
+      ],
+      "restoredEnv": {}
+    },
+    "libcurl": {
+      "restoredVersion": "8.23.0",
+      "restoredBinaries": [
+        "build/libcurl.so"
+      ],
+      "restoredEnv": {}
+    },
+    "bsml": {
+      "restoredVersion": "0.7.0",
+      "restoredBinaries": [
+        "build/libbsml.so"
+      ],
+      "restoredEnv": {}
+    },
+    "bs-cordl": {
+      "restoredVersion": "4700.0.0",
+      "restoredBinaries": [],
+      "restoredEnv": {
+        "QMOD_GAME_ID": "com.beatgames.beatsaber",
+        "QMOD_GAME_VERSION": "1.47.0_38915"
+      }
+    },
+    "tinyxml2": {
+      "restoredVersion": "10.0.0",
+      "restoredBinaries": [
+        "build/libtinyxml2.so"
+      ],
+      "restoredEnv": {}
+    },
+    "songcore": {
+      "restoredVersion": "1.3.7",
+      "restoredBinaries": [
+        "build/libsongcore.so"
+      ],
+      "restoredEnv": {}
+    }
+  },
+  "env": {}
+}

@@ -1,0 +1,81 @@
+{
+  "configVersion": "2.0.0",
+  "id": "BeatTogether",
+  "version": "2.2.7",
+  "additionalData": {
+    "url": "https://github.com/BeatTogether/BeatTogether.Quest"
+  },
+  "workspace": {
+    "ndk": "^30.0.16248370",
+    "toolchainOut": "toolchain.json",
+    "cmake": true,
+    "outBinaries": [
+      "build/libBeatTogether.so"
+    ],
+    "scripts": {
+      "build": [
+        "cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -S . -B build",
+        "cmake --build build --parallel 6"
+      ],
+      "qmod": [
+        "qpm2 qmod zip"
+      ]
+    }
+  },
+  "sharedDirectory": "shared",
+  "dependenciesDirectory": "extern",
+  "dependencies": {
+    "beatsaber-hook": {
+      "versionRange": "^10.0.0",
+      "qmod": "required"
+    },
+    "bs-cordl": {
+      "versionRange": "^4700.0.0",
+      "qmod": "none"
+    },
+    "multiplayer-core": {
+      "versionRange": "^1.6.9",
+      "qmod": "none"
+    },
+    "paper2_scotland2": {
+      "versionRange": "^4.8.1",
+      "qmod": "required"
+    },
+    "lapiz": {
+      "versionRange": "^0.4.0",
+      "qmod": "required"
+    },
+    "bsml": {
+      "versionRange": "^0.7.0",
+      "qmod": "required"
+    },
+    "custom-types": {
+      "versionRange": "^1.1.0",
+      "qmod": "required"
+    },
+    "flamingo": {
+      "versionRange": "^1.3.3",
+      "qmod": "required"
+    }
+  },
+  "devDependencies": {
+    "scotland2": {
+      "versionRange": "^0.1.10",
+      "qmod": "none"
+    },
+    "kaleb": {
+      "versionRange": "^0.1.9",
+      "qmod": "none"
+    }
+  },
+  "qmod": {
+    "id": "BeatTogether",
+    "template": "mod.template.json",
+    "output": "BeatTogether.qmod",
+    "searchDirs": [
+      "./build",
+      "./extern/libs"
+    ],
+    "includeFiles": []
+  }
+}
