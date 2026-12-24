@@ -5,7 +5,7 @@
 #include <map>
 
 #ifndef MAX_PLAYER_COUNT
-#define MAX_PLAYER_COUNT 10
+#define MAX_PLAYER_COUNT 20
 #endif
 
 struct Config {
