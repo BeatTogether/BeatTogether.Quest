@@ -1,19 +1,26 @@
 {
-  "_QPVersion": "0.1.1",
-  "name": "${mod_name}",
+  "_QPVersion": "1.1.0",
+  "name": "BeatTogether",
   "id": "${mod_id}",
   "author": "BeatTogether Team",
   "version": "${version}",
   "packageId": "com.beatgames.beatsaber",
-  "packageVersion": "1.40.8_7379",
+  "packageVersion": "1.47.0_38915",
   "description": "A multiplayer private server for the modding community. Supports crossplay between PC and Quest.",
   "coverImage": "Cover.png",
-  "dependencies": [],
+  "dependencies": [
+    {
+      "id": "multiplayer-core",
+      "version": "^1.6.9",
+      "required": true
+    }
+  ],
   "modFiles": [],
   "lateModFiles": [
-    "${binary}"
+    "libBeatTogether.so"
   ],
   "libraryFiles": [],
   "fileCopies": [],
-  "copyExtensions": []
+  "copyExtensions": [],
+  "modloader": "Scotland2"
 }

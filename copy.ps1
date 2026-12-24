@@ -1,37 +1,26 @@
-& $PSScriptRoot/TestBuild.ps1 -clean
-if ($?) {
-    qpm-rust qmod build
-    $modJson = Get-Content "./mod.json" -Raw | ConvertFrom-Json
-    foreach ($mod in $modJson.modFiles)
-    {
-        $path = "./build/" + $mod
-        if (-not (Test-Path $path))
-        {
-            $path = "./extern/libs/" + $mod
-        }
-        adb push $path /sdcard/Android/data/com.beatgames.beatsaber/files/mods/$mod
-    }
+#!/usr/bin/env pwsh
+param(
+    [switch]$Clean,
+    [switch]$Offline,
+    [switch]$NoStart,
+    [switch]$Log,
+    [switch]$DebugLog
+)
 
-    foreach ($lib in $modJson.libraryFiles)
-    {
-        $path = "./extern/libs/" + $lib
-        if (-not (Test-Path $path))
-        {
-            $path = "./build/" + $lib
-        }
-        adb push $path /sdcard/Android/data/com.beatgames.beatsaber/files/libs/$lib
-    }
-
-    if ($?) {
-        adb shell am force-stop com.beatgames.beatsaber
-        adb shell am start com.beatgames.beatsaber/com.unity3d.player.UnityPlayerActivity
-        if ($args[0] -eq "--log") {
-            & Start-Process PowerShell -ArgumentList "./logging.ps1 --file"
-        }
-        if ($args[0] -eq "--debug") {
-            $timestamp = Get-Date -Format "MM-dd HH:mm:ss.fff"
-            adb logcat -T "$timestamp" main-modloader:W QuestHook[QuestSounds`|v0.3.0]:* AndroidRuntime:E *:S QuestHook[UtilsLogger`|v1.2.3]:*
-        }
+$ErrorActionPreference = 'Stop'
+Push-Location -LiteralPath $PSScriptRoot
+try {
+    & ./build.ps1 -Clean:$Clean -Offline:$Offline
+    if ($LASTEXITCODE) { exit $LASTEXITCODE }
+    & adb push build/libBeatTogether.so /sdcard/ModData/com.beatgames.beatsaber/Modloader/mods/libBeatTogether.so
+    if ($LASTEXITCODE) { exit $LASTEXITCODE }
+    if (!$NoStart) {
+        & adb shell am force-stop com.beatgames.beatsaber
+        if ($LASTEXITCODE) { exit $LASTEXITCODE }
+        & adb shell am start com.beatgames.beatsaber/com.unity3d.player.UnityPlayerGameActivity
+        if ($LASTEXITCODE) { exit $LASTEXITCODE }
+        if ($Log -or $args[0] -eq '--log') { & ./logging.ps1 --file }
+        if ($DebugLog -or $args[0] -eq '--debug') { & ./logging.ps1 }
     }
 }
-echo "Exiting Copy.ps1"
+finally { Pop-Location }

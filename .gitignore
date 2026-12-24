@@ -64,3 +64,8 @@ mod.json
 
 # clangd
 .cache
+/qpm.settings.json
+/toolchain.json
+/ndkpath.txt
+/*.qpkg
+!/cmake/*.cmake
