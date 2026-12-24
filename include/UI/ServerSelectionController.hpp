@@ -1,12 +1,13 @@
 #pragma once
 
-#include "custom-types/shared/macros.hpp"
-#include "lapiz/shared/macros.hpp"
+#include "System/Object.hpp"
+#include "custom-types/macros.hpp"
+#include "lapiz/macros.hpp"
 
-#include "bsml/shared/BSML/Components/Settings/ListSetting.hpp"
-#include "bsml/shared/BSML/FloatingScreen/FloatingScreen.hpp"
+#include "bsml/BSML/Components/Settings/ListSetting.hpp"
+#include "bsml/BSML/FloatingScreen/FloatingScreen.hpp"
 
-#include "multiplayer-core/shared/Models/MpStatusData.hpp"
+#include "multiplayer-core/Models/MpStatusData.hpp"
 
 #include "Zenject/IInitializable.hpp"
 #include "System/IDisposable.hpp"

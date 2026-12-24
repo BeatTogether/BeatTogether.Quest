@@ -1,6 +1,6 @@
 #pragma once
 
-#include "multiplayer-core/shared/MultiplayerCore.hpp"
+#include "multiplayer-core/MultiplayerCore.hpp"
 #include <string>
 #include <map>
 
