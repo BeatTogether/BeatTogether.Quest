@@ -42,15 +42,13 @@ target_compile_definitions(${COMPILE_ID} PRIVATE VERSION_LONG=0 CORDL_RUNTIME_FI
 if(DEFINED GRAPH_URL AND DEFINED STATUS_URL AND DEFINED SERVER_NAME)
     target_compile_definitions(BeatTogether PRIVATE GRAPH_URL="${GRAPH_URL}" STATUS_URL="${STATUS_URL}" SERVER_NAME="${SERVER_NAME}")
 endif()
-include(extern/includes/kaleb/cmake/assets.cmake)
-# Kaleb 0.1.9 generates a QPM1 include path. QPM2 exposes public headers directly.
-function(asset_file path declarations)
-    string(JOIN ";\n" lines ${declarations})
-    file(GENERATE OUTPUT "${path}" CONTENT "#pragma once\n#include <kaleb/kaleb.hpp>\n${lines};\n")
-endfunction()
-add_assets(${COMPILE_ID}-assets STATIC "${CMAKE_CURRENT_SOURCE_DIR}/assets" "${CMAKE_CURRENT_BINARY_DIR}/assets.hpp")
+# Reconfigure when the selector layout changes.
+set(layout "${CMAKE_CURRENT_SOURCE_DIR}/assets/ServerSelectionController.bsml")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${layout}")
+file(READ "${layout}" text)
+file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/assets.hpp"
+    CONTENT "#pragma once\n#include <string_view>\nnamespace Assets { inline constexpr std::string_view ServerSelectionController_bsml = R\"BSML(${text})BSML\"; }\n")
 target_include_directories(${COMPILE_ID} BEFORE PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
-target_link_libraries(${COMPILE_ID} PRIVATE ${COMPILE_ID}-assets)
 target_link_libraries(${COMPILE_ID} PRIVATE -llog -lz)
 qpm_apply_toolchain(${COMPILE_ID})
 target_link_options(${COMPILE_ID} PRIVATE -Wl,--exclude-libs,ALL -Wl,--no-undefined)

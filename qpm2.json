@@ -62,10 +62,6 @@
     "scotland2": {
       "versionRange": "^0.1.10",
       "qmod": "none"
-    },
-    "kaleb": {
-      "versionRange": "^0.1.9",
-      "qmod": "none"
     }
   },
   "qmod": {
